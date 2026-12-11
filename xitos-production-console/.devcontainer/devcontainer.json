@@ -1,0 +1,18 @@
+{
+  "name": "Xitos Production Console",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && command -v ffmpeg && command -v ffprobe && npm install",
+  "forwardPorts": [
+    4173
+  ],
+  "portsAttributes": {
+    "4173": {
+      "label": "Xitos Production Console",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  }
+}

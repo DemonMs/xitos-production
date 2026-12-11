@@ -1,0 +1,20 @@
+{
+  "name": "xitos-production-console",
+  "version": "0.4.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "check": "node scripts/check.js",
+    "check:media": "node scripts/check-media-tools.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "three": "^0.182.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.2"
+  }
+}

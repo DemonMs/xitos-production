@@ -1,0 +1,12 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Xitos Console",
+			"type": "shell",
+			"command": "cd xitos-production-console && npm start",
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

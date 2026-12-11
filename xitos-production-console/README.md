@@ -1,10 +1,11 @@
-# Xitos Production Console v0.4
+# Xitos Production Console v0.5
 
 Projeto independente. Não modifica `DemonMs/android-agent`.
 
 ## O que esta versão implementa
 - Interface de painel e timeline de seis cenas conforme os marcos fornecidos.
 - API de diagnóstico real para Node, FFmpeg e FFprobe.
+- Upload validado de assets pela interface, com limite por arquivo e nomes permitidos.
 - Verificação dos dez modelos GLB, `public/audio/mix.wav` e seis fontes de vídeo.
 - Visualizador GLB com Three.js, GLTFLoader e controles orbitais.
 - Endpoint de renderização restrito a arquivos de origem predefinidos; não aceita comandos enviados pelo navegador.
@@ -41,6 +42,9 @@ Adicione ao repositório (se forem os arquivos finais aprovados):
 - `public/models/hiago.glb`, `digo.glb`, `julia.glb`, `luiza.glb`, `emilly.glb`, `gabs.glb`, `ravy.glb`, `gui.glb`, `ft.glb`, `bia.glb`
 
 Os seis MP4s são os segmentos de vídeo de cada cena. O renderizador concatena esses segmentos, ajusta a imagem para 9:16 e combina a faixa de áudio. Não gera animação 3D automaticamente a partir dos GLBs. Essa etapa exigiria dados de atuação, câmera, posicionamento, iluminação e sincronização que não estão presentes neste repositório.
+
+## Enviar assets pela interface
+A seção **Enviar assets** aceita os nomes previstos para os dez GLBs, `mix.wav` e os seis MP4s de cena. Limite: 1 GB por arquivo, até 17 arquivos por envio. O servidor rejeita nomes/extensões fora da lista. Após o envio, clique em **Verificar arquivos**. Os uploads ficam no disco do Codespace; não são adicionados automaticamente ao Git.
 
 ## Renderizar
 Com os seis vídeos e o áudio presentes, clique em **Verificar e renderizar MP4**. A API rejeita a operação se faltar algum arquivo ou se FFmpeg/FFprobe não estiverem instalados. O arquivo gerado aparece em `/renders/`.

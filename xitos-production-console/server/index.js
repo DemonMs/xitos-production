@@ -4,6 +4,7 @@ import { promisify } from 'node:util';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import multer from 'multer';
 
 const run = promisify(execFile);
 const app = express();
@@ -13,6 +14,25 @@ const rendersDir = path.join(root, 'renders');
 const missions = [];
 const scenes = JSON.parse(fs.readFileSync(path.join(root, 'server/scenes.json'), 'utf8'));
 app.use(express.json({ limit: '16kb' }));
+const allowedModels = new Set(['hiago','digo','julia','luiza','emilly','gabs','ravy','gui','ft','bia']);
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: (_req,file,cb) => {
+      const ext = path.extname(file.originalname).toLowerCase();
+      const base = path.basename(file.originalname, ext).toLowerCase();
+      let destination;
+      if (ext === '.glb' && allowedModels.has(base)) destination = path.join(publicDir,'models');
+      else if (base === 'mix' && ext === '.wav') destination = path.join(publicDir,'audio');
+      const scene = /^scene-0[1-6]$/.test(base);
+      if (scene && ext === '.mp4') destination = path.join(publicDir,'scenes');
+      if (!destination) return cb(new Error('Arquivo não permitido. Use os nomes previstos para GLB, mix.wav ou scene-01.mp4 até scene-06.mp4.'));
+      fs.mkdir(destination, { recursive: true }, error => cb(error, destination));
+    },
+    filename: (_req,file,cb) => cb(null, path.basename(file.originalname).toLowerCase())
+  }),
+  limits: { fileSize: 1024 * 1024 * 1024, files: 17 }
+});
+
 
 async function toolVersion(bin) {
   try { const { stdout } = await run(bin, ['-version'], { timeout: 5000, maxBuffer: 1024 * 1024 }); return { installed: true, version: stdout.split('\n')[0] }; }
@@ -31,6 +51,13 @@ app.get('/api/assets/check', (_req, res) => {
   const audio = exists(path.join(publicDir,'audio','mix.wav'));
   const sceneSources = scenes.map(s => ({ id:s.id, path:`scenes/scene-${s.id}.mp4`, present:exists(path.join(publicDir,'scenes',`scene-${s.id}.mp4`)) }));
   res.json({ checkedAt:new Date().toISOString(), models, audio:{path:'audio/mix.wav',present:audio}, sceneSources, missingModels:models.filter(x=>!x.present).map(x=>x.name), readyForRender:sceneSources.every(x=>x.present)&&audio });
+});
+app.post('/api/assets/upload', (req,res) => {
+  upload.array('assets',17)(req,res,err => {
+    if (err) return res.status(400).json({error:err.message});
+    const files = (req.files || []).map(f => ({name:f.filename, bytes:f.size, path:path.relative(publicDir,f.path).replaceAll('\\\\','/')}));
+    res.status(201).json({ok:true,uploaded:files,warning:'Upload recebido. Execute novamente a verificação de assets.'});
+  });
 });
 app.get('/api/missions', (_req,res) => res.json(missions));
 app.post('/api/missions', (req,res) => {

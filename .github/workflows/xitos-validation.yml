@@ -1,0 +1,50 @@
+name: Xitos Validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact SHA
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: xitos-production-console/package-lock.json
+
+      - name: Install media tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Install console dependencies
+        working-directory: xitos-production-console
+        run: npm ci
+
+      - name: Structural check
+        working-directory: xitos-production-console
+        run: npm run check
+
+      - name: Media tool check
+        working-directory: xitos-production-console
+        run: npm run check:media
+
+      - name: Build
+        working-directory: xitos-production-console
+        run: npm run build
+
+      - name: Bridge tests
+        working-directory: bridge
+        run: npm test

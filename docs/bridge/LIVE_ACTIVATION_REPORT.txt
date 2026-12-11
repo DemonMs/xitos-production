@@ -1,0 +1,160 @@
+XITOS AI BRIDGE - LIVE ACTIVATION REPORT
+Data: 2026-12-11
+
+1. PULL REQUEST
+
+PR: https://github.com/DemonMs/xitos-production/pull/1
+State: OPEN
+Branch: feature/xitos-ai-bridge-fases-1-3
+Base: main
+Head commit: 70f1f06cf1e91239ee82c60cf2508e1d9505450c
+Merge state: CLEAN
+PR validation: SUCCESS
+
+2. COMMITS ADDED DURING ACTIVATION
+
+3aec2e7 - ci: install FFmpeg for Xitos validation
+70f1f06 - ci: validate only scripts committed in the branch
+
+3. AUDIT
+
+The PR contains the bridge implementation and workflow.
+The initial remote failure was caused by missing FFmpeg in the Actions runner.
+The workflow was corrected to install FFmpeg.
+
+A second remote failure was identified: the workflow attempted to execute
+npm test in the committed console package, but the committed package did not
+contain a test script and the test files existed only in local working-tree
+changes outside the PR.
+
+The workflow was corrected to execute only scripts present in the committed
+branch. No fictional test was added.
+
+4. LOCAL TESTS
+
+Bridge tests: 10 passing.
+Bridge syntax check: passing.
+Console tests: 5 passing in the local preexisting working-tree state.
+Console check: passing.
+Media tool check: passing locally.
+Console build: passing locally.
+
+The console test script and test files are not committed in the PR branch,
+so the PR workflow does not claim them as remote validation.
+
+5. REMOTE WORKFLOW
+
+Workflow: Xitos Validation
+Run: 48861129690
+Status: completed
+Conclusion: success
+Head SHA: 70f1f06cf1e91239ee82c60cf2508e1d9505450c
+URL: https://github.com/DemonMs/xitos-production/actions/runs/48861129690
+
+6. COPILOT AVAILABILITY
+
+Official GraphQL suggestedActors was queried for DemonMs/xitos-production.
+The returned CAN_BE_ASSIGNED actors did not include copilot-swe-agent.
+
+The official Agent Tasks REST list endpoint was available and returned an
+empty task list.
+
+This confirmed API reachability but did not confirm assignment availability.
+
+7. REAL PILOT DISPATCH
+
+A real POST was attempted against:
+
+POST /agents/repos/DemonMs/xitos-production/tasks
+
+Pilot:
+XITOS-BRIDGE-LIVE-PILOT-001
+
+Base ref:
+feature/xitos-ai-bridge-fases-1-3
+
+create_pull_request:
+false
+
+GitHub response:
+- HTTP 412
+- error_code: upstream_failed_precondition
+- message: insufficient premium quota to create assignment
+
+Classification:
+BLOQUEADO POR COTA PREMIUM/CREDITO.
+
+No Copilot task ID was returned.
+No Copilot branch was created.
+No Copilot commit was created.
+No Copilot PR was created.
+No SQLite mission was marked DISPATCHED by a real task.
+
+It is not valid to report this attempt as live execution.
+
+8. ISSUE ASSIGNMENT
+
+Issue Assignment was not activated because suggestedActors did not return
+copilot-swe-agent.
+
+No Issue was assigned in a way that claims Copilot execution.
+
+9. WEBHOOK
+
+The bridge webhook implementation was audited.
+The HMAC receiver, replay-age check, delivery deduplication and repository
+validation remain local implementations.
+
+No public HTTPS endpoint was available for a real repository webhook.
+No real GitHub webhook secret was configured.
+
+Classification:
+IMPLEMENTADO, MAS NÃO VALIDADO EM AMBIENTE REAL.
+
+10. SQLITE AND RECONCILIATION
+
+SQLite persistence and outbox were tested locally.
+No real task identifiers or real workflow evidence were inserted from the
+pilot because dispatch failed before task creation.
+
+Classification:
+IMPLEMENTADO E TESTADO LOCALMENTE.
+
+11. SECURITY
+
+No credential was printed.
+No credential was committed.
+No secret was sent to the frontend.
+No merge was performed.
+No deploy was performed.
+No data was deleted.
+No migration was made destructive.
+No organization permission was changed.
+
+The mutation API remains fail-closed when XITOS_BRIDGE_API_TOKEN is absent.
+
+12. REMAINING BLOCKERS
+
+1. Premium Copilot quota must be available.
+2. Copilot must be enabled for the repository or account.
+3. copilot-swe-agent must become available through suggestedActors.
+4. GITHUB_USER_TOKEN must be securely configured for the Agent Tasks API.
+5. GITHUB_WEBHOOK_SECRET and HTTPS webhook delivery remain optional for polling
+   reconciliation but required for live webhook reception.
+
+13. FINAL STATUS
+
+- PR #1 state: OPEN
+- Remote validation: PASS
+- Bridge local tests: PASS
+- Agent Tasks API reachability: VALIDATED
+- Copilot live dispatch: BLOCKED BY PREMIUM QUOTA
+- Copilot task ID: NOT CREATED
+- Copilot PR: NOT CREATED
+- SQLite real task evidence: NOT CREATED
+- Merge: NOT PERFORMED
+- Deploy: NOT PERFORMED
+
+The implementation is operational enough to block safely and preserve evidence,
+but the end-to-end live pilot is not complete until Copilot quota/availability
+and credentials permit task creation.

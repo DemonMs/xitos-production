@@ -13,6 +13,26 @@ const publicDir = path.join(root, 'public');
 const rendersDir = path.join(root, 'renders');
 const missions = [];
 const scenes = JSON.parse(fs.readFileSync(path.join(root, 'server/scenes.json'), 'utf8'));
+const charactersDir = path.join(root, 'server', 'characters');
+const characterIds = ['hiago','digo','julia','luiza','emilly','gabs','ravy','gui','ft','bia'];
+const readCharacter = id => {
+  if (!characterIds.includes(id)) return null;
+  const file = path.join(charactersDir, `${id}.json`);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : null;
+};
+const writeCharacter = character => fs.writeFileSync(
+  path.join(charactersDir, `${character.id}.json`),
+  JSON.stringify(character, null, 2) + '\n', 'utf8'
+);
+const validateCharacter = c => {
+  const errors = [];
+  for (const key of ['body','face','hair','skin','wardrobe','footwear','accessories']) {
+    if (!String(c.description?.[key] || '').trim()) errors.push(`Descrição pendente: ${key}`);
+  }
+  if (!Array.isArray(c.references)) errors.push('Referências devem ser uma lista.');
+  return { valid: errors.length === 0, errors };
+};
+
 app.use(express.json({ limit: '16kb' }));
 const allowedModels = new Set(['hiago','digo','julia','luiza','emilly','gabs','ravy','gui','ft','bia']);
 const upload = multer({
@@ -59,6 +79,46 @@ app.post('/api/assets/upload', (req,res) => {
     res.status(201).json({ok:true,uploaded:files,warning:'Upload recebido. Execute novamente a verificação de assets.'});
   });
 });
+
+// Character Agent: fichas e briefing. A geração 3D permanece desabilitada até configurar um provedor real.
+app.get('/api/characters', (_req,res) => res.json(characterIds.map(id => {
+  const c = readCharacter(id);
+  return { id:c.id, displayName:c.displayName, visualStyle:c.visualStyle,
+    qualityTarget:c.qualityTarget, validation:validateCharacter(c),
+    approval:c.approval, generation:c.generation };
+})));
+app.get('/api/characters/:id', (req,res) => {
+  const c = readCharacter(req.params.id);
+  if (!c) return res.status(404).json({error:'Personagem não encontrado.'});
+  res.json(c);
+});
+app.put('/api/characters/:id', (req,res) => {
+  const current = readCharacter(req.params.id);
+  if (!current) return res.status(404).json({error:'Personagem não encontrado.'});
+  const incoming = req.body || {};
+  const updated = { ...current,
+    displayName: String(incoming.displayName ?? current.displayName).slice(0,80),
+    description: { ...current.description, ...(incoming.description || {}) },
+    references: Array.isArray(incoming.references) ? incoming.references.slice(0,30) : current.references,
+    constraints: { ...current.constraints, ...(incoming.constraints || {}) },
+    approval: { ...current.approval, briefApproved:false, conceptApproved:false, modelApproved:false }
+  };
+  writeCharacter(updated);
+  res.json({ok:true, character:updated, validation:validateCharacter(updated)});
+});
+app.post('/api/characters/:id/brief', (req,res) => {
+  const c = readCharacter(req.params.id);
+  if (!c) return res.status(404).json({error:'Personagem não encontrado.'});
+  const validation = validateCharacter(c);
+  res.json({ characterId:c.id, title:`Reconstrução 3D — ${c.displayName}`,
+    style:'3D estilizado', quality:'Cinematográfico',
+    description:c.description, references:c.references, constraints:c.constraints,
+    validation, approvalRequired:true,
+    generationProvider:'not-configured',
+    nextStep: validation.valid ? 'Brief pronto para revisão humana. Geração 3D ainda não configurada.' : 'Complete os campos pendentes antes de aprovar o briefing.'
+  });
+});
+
 app.get('/api/missions', (_req,res) => res.json(missions));
 app.post('/api/missions', (req,res) => {
   const text = String(req.body?.text || '').trim();

@@ -1,4 +1,4 @@
-# Xitos Production Console v0.5
+# Xitos Production Console v0.6
 
 Projeto independente. Não modifica `DemonMs/android-agent`.
 
@@ -10,7 +10,10 @@ Projeto independente. Não modifica `DemonMs/android-agent`.
 - Visualizador GLB com Three.js, GLTFLoader e controles orbitais.
 - Endpoint de renderização restrito a arquivos de origem predefinidos; não aceita comandos enviados pelo navegador.
 - Renderização MP4 H.264/AAC em 1080x1920, 30 FPS, usando FFmpeg, quando os arquivos-fonte exigidos existirem.
+- Character Agent com fichas persistentes para dez personagens, edição de descrições, referências e restrições. Não chama um modelo de IA nem gera modelos 3D.
 - Registro de missões em memória, sem alegar que existe agente de IA.
+
+Consulte [CHARACTER-AGENT.md](./CHARACTER-AGENT.md) para os endpoints e limitações do módulo.
 
 ## Requisitos
 Node.js 22, npm, FFmpeg e FFprobe. No Dev Container, o pacote Debian `ffmpeg` é instalado no `postCreateCommand`.

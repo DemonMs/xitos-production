@@ -1,0 +1,37 @@
+{
+  "id": "ft",
+  "displayName": "Ft",
+  "visualStyle": "3d_estilizado",
+  "qualityTarget": "cinematografico",
+  "description": {
+    "body": "",
+    "face": "",
+    "hair": "",
+    "skin": "",
+    "wardrobe": "",
+    "footwear": "",
+    "accessories": ""
+  },
+  "references": [],
+  "constraints": {
+    "mustPreserve": [
+      "Homem negro; capuz; máscara cobrindo parte do rosto; óculos; fones; roupas escuras."
+    ],
+    "mustNotInvent": [
+      "Não revelar nem inferir identidade, nome verdadeiro ou passado.",
+      "Não alterar os elementos visuais aprovados sem autorização."
+    ],
+    "unknowns": [],
+    "identityPrivacy": "Preservar anonimato; usar somente a aparência visual aprovada."
+  },
+  "approval": {
+    "briefApproved": false,
+    "conceptApproved": false,
+    "modelApproved": false
+  },
+  "generation": {
+    "status": "not-started",
+    "provider": "not-configured",
+    "glbPath": "models/ft.glb"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "julia",
+  "displayName": "Julia",
+  "visualStyle": "3d_estilizado",
+  "qualityTarget": "cinematografico",
+  "description": {
+    "body": "",
+    "face": "",
+    "hair": "",
+    "skin": "",
+    "wardrobe": "",
+    "footwear": "",
+    "accessories": ""
+  },
+  "references": [],
+  "constraints": {
+    "mustPreserve": [],
+    "mustNotInvent": [
+      "Não inventar características não documentadas."
+    ],
+    "unknowns": []
+  },
+  "approval": {
+    "briefApproved": false,
+    "conceptApproved": false,
+    "modelApproved": false
+  },
+  "generation": {
+    "status": "not-started",
+    "provider": "not-configured",
+    "glbPath": "models/julia.glb"
+  }
+}

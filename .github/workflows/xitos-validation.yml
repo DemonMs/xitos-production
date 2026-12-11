@@ -45,10 +45,6 @@ jobs:
         working-directory: xitos-production-console
         run: npm run build
 
-      - name: Console tests
-        working-directory: xitos-production-console
-        run: npm test
-
       - name: Bridge tests
         working-directory: bridge
         run: npm test

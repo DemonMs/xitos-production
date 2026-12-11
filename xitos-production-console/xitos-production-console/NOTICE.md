@@ -1,0 +1,1 @@
+Painel independente inspirado conceitualmente na interface e fluxo de missões de DemonMs/android-agent. O repositório original permanece intacto. Antes de copiar trechos de código ou ativos, verifique a licença e os avisos do projeto original: https://github.com/DemonMs/android-agent

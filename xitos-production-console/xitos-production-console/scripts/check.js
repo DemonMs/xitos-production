@@ -1,0 +1,1 @@
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';for(const f of ['src/main.js','server/index.js'])if(!fs.existsSync(f))throw Error('Missing '+f);execFileSync(process.execPath,['--check','server/index.js'],{stdio:'inherit'});console.log('Estrutura básica OK. Assets finais ainda pendentes.');

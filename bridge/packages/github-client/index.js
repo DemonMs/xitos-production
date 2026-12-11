@@ -113,7 +113,7 @@ export class GitHubClient {
   }
 
   getCheckRuns(checkSuiteId) {
-    return this.request('GET', `/repos/${this.owner}/${this.repository}/commits/${checkSuiteId}/check-runs`);
+    return this.request('GET', `/repos/${this.owner}/${this.repository}/check-suites/${checkSuiteId}/check-runs`);
   }
 
   async agentTaskPrompt(prompt, options = {}) {
